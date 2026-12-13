@@ -2291,7 +2291,13 @@ function timeWindowTicks(lo: number, hi: number, tickCount: number): number[] {
 }
 
 /** Axis labels without scientific notation */
-function formatAxisValue(n: number): string {
+function formatAxisValue(n: number, step?: number): string {
+  if (step && Number.isFinite(step) && Number.isFinite(n)) {
+    const decimals = Math.max(0, Math.ceil(-Math.log10(Math.abs(step))) + 1);
+    if (decimals > 12) return n.toExponential(8);
+    const rounded = n.toFixed(decimals);
+    return Number(rounded) === 0 ? "0" : rounded;
+  }
   if (!Number.isFinite(n)) return "—";
   if (n === 0) return "0";
   const sign = n < 0 ? "-" : "";
@@ -2686,7 +2692,7 @@ function MiniPlot({
               textAnchor="end"
               fontFamily="ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif"
             >
-              {`Axis [${formatAxisValue(lo)}, ${formatAxisValue(hi)}] ${r.unit}`}
+              {`Axis [${formatAxisValue(lo, (hi - lo) / Math.max(1, yTicks.length - 1))}, ${formatAxisValue(hi, (hi - lo) / Math.max(1, yTicks.length - 1))}] ${r.unit}`}
             </text>
             {mm ? (
               <text
@@ -2697,7 +2703,7 @@ function MiniPlot({
                 textAnchor="end"
                 fontFamily="ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif"
               >
-                {`Min/max ${formatAxisValue(mm.min)} / ${formatAxisValue(mm.max)} ${r.unit}`}
+                {`Min/max ${formatAxisValue(mm.min, mm.max - mm.min)} / ${formatAxisValue(mm.max, mm.max - mm.min)} ${r.unit}`}
               </text>
             ) : null}
 
@@ -2726,7 +2732,7 @@ function MiniPlot({
                     dominantBaseline="middle"
                     fontFamily="ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif"
                   >
-                    {formatAxisValue(yv)}
+                    {formatAxisValue(yv, (hi - lo) / Math.max(1, yTicks.length - 1))}
                   </text>
                 </g>
               );

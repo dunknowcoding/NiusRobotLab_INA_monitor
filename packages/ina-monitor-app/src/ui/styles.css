@@ -2028,3 +2028,11 @@ button:disabled {
   border-left: 3px solid rgba(250, 173, 20, 0.55);
   padding-left: 8px;
 }
+
+@media (max-width: 1120px) {
+  .content.split3 {
+    grid-template-columns: minmax(160px, 17%) minmax(184px, 20%) minmax(0, 1fr);
+    gap: 6px;
+    padding: 6px;
+  }
+}

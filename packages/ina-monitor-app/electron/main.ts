@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow, ipcMain, screen } from "electron";
 import * as path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { SerialPort } from "serialport";
@@ -85,17 +85,18 @@ async function shutdownAllSerialPorts(): Promise<void> {
   await Promise.allSettled(paths.map((portPath) => stopAndCloseSerialPort(portPath)));
 }
 
-/** Default 16:9 (1600×900); min 1280×720 so three-column layout stays usable */
+/** Fit the initial window to the primary display in device-independent pixels. */
 const WIN_W = 1600;
 const WIN_H = 900;
 let mainWindow: BrowserWindow | null = null;
 
 function createWindow() {
+  const { width, height } = screen.getPrimaryDisplay().workAreaSize;
   const win = new BrowserWindow({
-    width: WIN_W,
-    height: WIN_H,
-    minWidth: 1280,
-    minHeight: 720,
+    width: Math.min(width, WIN_W),
+    height: Math.min(height, WIN_H),
+    minWidth: Math.min(width, 900),
+    minHeight: Math.min(height, 540),
     title: "INA Monitor Tool — NiusRobotLab",
     webPreferences: {
       // P0: keep it simple; preload can be added when serial bridge is introduced.

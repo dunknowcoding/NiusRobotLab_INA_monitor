@@ -18,7 +18,6 @@ export const CHIP_UI_GROUPS: { label: string; chips: readonly ChipId[] }[] = [
     chips: [
       "INA220",
       "INA220-Q1",
-      "INA2227",
       "INA226-Q1",
       "INA228-Q1",
       "INA229",
@@ -31,9 +30,13 @@ export const CHIP_UI_GROUPS: { label: string; chips: readonly ChipId[] }[] = [
       "INA236",
       "INA237-Q1",
       "INA238-Q1",
-      "INA239-Q1",
-      "INA4230",
-      "INA4235"
+      "INA239-Q1"
+    ]
+  },
+  {
+    label: "Multi-channel hardware · CH1 bridge",
+    chips: [
+      "INA2227", "INA4230", "INA4235"
     ]
   },
   {
@@ -44,6 +47,8 @@ export const CHIP_UI_GROUPS: { label: string; chips: readonly ChipId[] }[] = [
 
 export function chipOptionLabel(id: ChipId): string {
   if (id === "INA3221" || id === "INA3221-Q1") return `${id} (3ch)`;
+  if (id === "INA2227") return "INA2227 (2ch · CH1 only)";
+  if (id === "INA4230" || id === "INA4235") return `${id} (4ch · CH1 only)`;
   if (id === "UNKNOWN") return "UNKNOWN (placeholder)";
   return id;
 }
