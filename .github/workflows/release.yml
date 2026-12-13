@@ -21,7 +21,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Verify tag matches package version
@@ -45,14 +45,7 @@ jobs:
       - name: Bundle release artifacts
         shell: bash
         run: |
-          mkdir -p release-bundle/packages/ina-monitor-app
-          mkdir -p release-bundle/packages/ina-monitor-core
-          cp LICENSE README.md package.json package-lock.json release-bundle/
-          cp packages/ina-monitor-app/package.json release-bundle/packages/ina-monitor-app/
-          cp -R packages/ina-monitor-app/dist-electron release-bundle/packages/ina-monitor-app/
-          cp -R packages/ina-monitor-app/dist-renderer release-bundle/packages/ina-monitor-app/
-          cp packages/ina-monitor-core/package.json release-bundle/packages/ina-monitor-core/
-          cp -R packages/ina-monitor-core/dist release-bundle/packages/ina-monitor-core/
+          bash scripts/bundle.sh release-bundle
           zip -r "ina-monitor-${GITHUB_REF_NAME}.zip" release-bundle
 
       - name: Upload workflow artifact

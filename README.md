@@ -3,7 +3,7 @@
 [![CI](https://github.com/dunknowcoding/NiusRobotLab_INA_monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/dunknowcoding/NiusRobotLab_INA_monitor/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-00a3e0?style=flat-square)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.3.2-5b4bff?style=flat-square)](package.json)
-[![Electron](https://img.shields.io/badge/Electron-32.x-47848f?style=flat-square)](https://www.electronjs.org/)
+[![Electron](https://img.shields.io/badge/Electron-45.x-47848f?style=flat-square)](https://www.electronjs.org/)
 [![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 
@@ -45,11 +45,27 @@ Actual device support depends on the firmware bridge feeding the desktop app.
 
 ### Prerequisites
 
-- Node.js 20 or newer recommended
+- Node.js 22.12.0 or newer for Electron 45 (CI uses Node.js 24)
 - npm
 - Windows, Linux, or macOS
 
-### Install
+### Start a prebuilt release
+
+Extract the `ina-monitor-v*.zip` asset from [GitHub Releases](https://github.com/dunknowcoding/NiusRobotLab_INA_monitor/releases).
+Open a terminal inside the extracted `release-bundle` folder.
+
+```bash
+npm ci
+npm run start:app
+```
+
+Keep development dependencies installed because they include Electron. Its
+first launch may download a platform-specific runtime. To try the app without
+hardware, select Sim — INA219, connect the mock and start monitoring.
+The prebuilt bundle contains compiled output. Use the source checkout below
+for development, tests or a rebuild.
+
+### Install from source
 
 ```bash
 git clone https://github.com/dunknowcoding/NiusRobotLab_INA_monitor.git
