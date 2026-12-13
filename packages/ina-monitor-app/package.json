@@ -1,13 +1,13 @@
 {
   "name": "@niusrobotlab/ina-monitor-app",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "main": "dist-electron/main.js",
   "scripts": {
     "predev": "npm run build:electron",
     "dev": "concurrently -k -n VITE,ELECTRON -c blue,green \"vite\" \"wait-on tcp:5173 && electron .\"",
-    "build": "npm run build:renderer && npm run build:electron",
+    "build": "npm run build:renderer && npm run build:electron && node check-renderer.mjs",
     "build:renderer": "vite build",
     "build:electron": "tsc -p tsconfig.electron.json && tsc -p tsconfig.electron-preload.json",
     "start:prod": "cross-env NODE_ENV=production electron .",
@@ -15,7 +15,7 @@
     "format": "prettier -w ."
   },
   "dependencies": {
-    "@niusrobotlab/ina-monitor-core": "0.3.1",
+    "@niusrobotlab/ina-monitor-core": "0.3.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "serialport": "^13.0.0"

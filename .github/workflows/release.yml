@@ -66,9 +66,8 @@ jobs:
         with:
           files: ina-monitor-${{ github.ref_name }}.zip
           body: |
-            The monitor labels channel-one-only bridges for multi-channel hardware
-            and fits the initial window to the available desktop. This update
-            also refreshes Electron and corrects the package version check.
+            Fix blank startup from a packaged workspace by loading the renderer
+            scripts and styles relative to the application HTML.
 
             For the prebuilt workspace, extract the ZIP, open release-bundle
             and run `npm ci` followed by `npm run start:app`. A serial device

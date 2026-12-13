@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/dunknowcoding/NiusRobotLab_INA_monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/dunknowcoding/NiusRobotLab_INA_monitor/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-00a3e0?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.3.1-5b4bff?style=flat-square)](package.json)
+[![Version](https://img.shields.io/badge/version-0.3.2-5b4bff?style=flat-square)](package.json)
 [![Electron](https://img.shields.io/badge/Electron-32.x-47848f?style=flat-square)](https://www.electronjs.org/)
 [![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square)](https://www.typescriptlang.org/)
