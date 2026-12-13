@@ -331,7 +331,7 @@ body {
 .split3 {
   grid-template-columns:
     minmax(180px, 14%)
-    minmax(220px, 19%)
+    minmax(252px, 19%)
     minmax(0, 1fr);
 }
 
@@ -596,6 +596,10 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+/* Keep chip names and sample rates legible in a narrow connection panel. */
+.panelSidebar .row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 206px), 1fr));
 }
 .row + .row {
   margin-top: 10px;
@@ -2031,7 +2035,7 @@ button:disabled {
 
 @media (max-width: 1120px) {
   .content.split3 {
-    grid-template-columns: minmax(160px, 17%) minmax(184px, 20%) minmax(0, 1fr);
+    grid-template-columns: minmax(160px, 17%) minmax(252px, 20%) minmax(0, 1fr);
     gap: 6px;
     padding: 6px;
   }
